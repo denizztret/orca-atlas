@@ -1,0 +1,53 @@
+{
+  "catalogVersion": 2,
+  "name": "Atlas",
+  "owner": "denizztret",
+  "plugins": [
+    {
+      "id": "denizztret.atlas",
+      "source": {
+        "kind": "git",
+        "url": "https://github.com/denizztret/orca-atlas.git",
+        "ref": "main"
+      },
+      "description": "Локальная панель задач, статусов и документов.",
+      "releases": [
+        {
+          "version": "0.6.0",
+          "commit": "7fc567879e654053f9e7b5be833dac6b800c85c4",
+          "contentHash": "fbe666d171796860c02fdcf044c4b3189ef089c39c7fcbc5f9f99dee7aba936e",
+          "execution": "trusted-worker",
+          "minimumOrca": "1.4.311",
+          "name": "Atlas",
+          "contributes": [
+            {
+              "kind": "panels",
+              "name": "Atlas"
+            },
+            {
+              "kind": "events",
+              "name": "workspace.changed"
+            },
+            {
+              "kind": "customEditors",
+              "name": "Настройки Atlas",
+              "detail": ".atlas-settings, Настройки Atlas"
+            }
+          ],
+          "capabilities": [
+            "workspace:read",
+            "workspace:write",
+            "storage:own",
+            "secrets:own"
+          ],
+          "fileTypes": [
+            "atlas-settings"
+          ],
+          "editorFileTypes": [
+            "atlas-settings"
+          ]
+        }
+      ]
+    }
+  ]
+}
