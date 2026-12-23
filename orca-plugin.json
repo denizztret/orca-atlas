@@ -1,0 +1,58 @@
+{
+  "manifestVersion": 2,
+  "id": "atlas",
+  "name": "Atlas",
+  "version": "0.6.0",
+  "description": "Локальная панель задач, статусов и документов.",
+  "execution": "trusted-worker",
+  "engines": {
+    "orca": ">=1.4.311"
+  },
+  "pluginApi": 1,
+  "main": "worker.mjs",
+  "capabilities": [
+    {
+      "kind": "workspace:read"
+    },
+    {
+      "kind": "workspace:write"
+    },
+    {
+      "kind": "storage:own"
+    },
+    {
+      "kind": "secrets:own"
+    }
+  ],
+  "contributes": {
+    "panels": [
+      {
+        "id": "atlas-main",
+        "title": "Atlas",
+        "icon": "layers",
+        "entry": "panel.html"
+      }
+    ],
+    "customEditors": [
+      {
+        "id": "atlas-settings",
+        "title": "Настройки Atlas",
+        "icon": "compass.png",
+        "filenames": [
+          "Настройки Atlas"
+        ],
+        "extensions": [
+          ".atlas-settings"
+        ],
+        "entry": "settings-editor.html",
+        "frame": "isolated",
+        "priority": "default"
+      }
+    ],
+    "events": [
+      {
+        "on": "workspace.changed"
+      }
+    ]
+  }
+}
