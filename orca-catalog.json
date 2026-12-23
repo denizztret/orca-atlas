@@ -10,8 +10,99 @@
         "url": "https://github.com/denizztret/orca-atlas.git",
         "ref": "main"
       },
-      "description": "Локальная панель задач, статусов и документов.",
+      "description": "Задачи Jira, проверки GitLab и документы в правой панели Orca.",
       "releases": [
+        {
+          "version": "0.6.1",
+          "commit": "cc52ae95aee6c51c5f7f8a6612b5c18f3a3b10f1",
+          "contentHash": "186788c033477374413c15eb8b37a1043234a03a2e5063ca24471a1b8f27e518",
+          "execution": "trusted-worker",
+          "minimumOrca": "1.4.311",
+          "name": "Atlas",
+          "contributes": [
+            {
+              "kind": "panels",
+              "name": "Atlas"
+            },
+            {
+              "kind": "events",
+              "name": "workspace.changed"
+            },
+            {
+              "kind": "customEditors",
+              "name": "Настройки Atlas",
+              "detail": ".atlas-settings, Настройки Atlas"
+            }
+          ],
+          "capabilities": [
+            "workspace:read",
+            "workspace:write",
+            "storage:own",
+            "secrets:own"
+          ],
+          "fileTypes": [
+            "atlas-settings"
+          ],
+          "editorFileTypes": [
+            "atlas-settings"
+          ],
+          "images": {
+            "icon": {
+              "path": "images/v1/compass.png",
+              "alt": "Компас Atlas",
+              "width": 192,
+              "height": 192,
+              "sha256": "1419ade0d377a9c396f8f4eacf314079402bccd2d19d38cab878c5eb63f5642e"
+            },
+            "cover": {
+              "path": "images/v1/cover.png",
+              "alt": "Atlas – задачи, MR и документы в одной панели Orca",
+              "width": 800,
+              "height": 500,
+              "sha256": "37ad1808e0c54cb458a09772cf183da326eb5e2740722e6ef40f77a04b6346c0"
+            },
+            "screenshots": [
+              {
+                "path": "images/v1/current.png",
+                "alt": "Текущие задачи, одобрения GitLab и проверки CI",
+                "width": 1600,
+                "height": 1000,
+                "sha256": "ef339665ab150f172e20d0aabf2bce52358de2f5fff8a31e28cebc8670bd5598"
+              },
+              {
+                "path": "images/v1/task.png",
+                "alt": "Карточка задачи с двумя MR и связанными задачами Jira",
+                "width": 1600,
+                "height": 1000,
+                "sha256": "a3fa349ba197cba86ec9b938379849a07ab9b91e5c0a1e7a72f23a1e00901658"
+              },
+              {
+                "path": "images/v1/tracker.png",
+                "alt": "Задачи спринта сгруппированы по статусу",
+                "width": 1600,
+                "height": 1000,
+                "sha256": "3a027f3398d04a713684d618220f12f9b52c7eff97461847dd1e453d4e4d8755"
+              },
+              {
+                "path": "images/v1/folder.png",
+                "alt": "Документы задачи и результаты проверок",
+                "width": 1600,
+                "height": 1000,
+                "sha256": "96c1c0a3fb6bc60ce09230122eddc2a82b4c2514a8eb74031fe50713d6308974"
+              },
+              {
+                "path": "images/v1/settings.png",
+                "alt": "Настройки источников данных проекта",
+                "width": 1600,
+                "height": 1000,
+                "sha256": "c12734d729e862037891211944e6383c258cefe23c3c105d68e62aa5dde62e76"
+              }
+            ]
+          },
+          "license": "LicenseRef-Atlas-Freeware",
+          "homepage": "https://github.com/denizztret/orca-atlas",
+          "changelog": "- При подключении проекта Atlas поясняет, почему не удалось прочитать origin или список подключений Jira. Кнопка \"Обновить подключения\" повторяет поиск и сохраняет введённые в форме значения.\n- Исправлен поиск Git и Orca CLI на Windows при подключении проекта. Для проверки доступны локальный Git и Jira из Orca.\n- Порт SSH больше не попадает в путь проекта GitLab.\n- В панели Orca у Atlas теперь значок компаса."
+        },
         {
           "version": "0.6.0",
           "commit": "7fc567879e654053f9e7b5be833dac6b800c85c4",
