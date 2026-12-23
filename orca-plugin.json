@@ -2,7 +2,7 @@
   "manifestVersion": 2,
   "id": "atlas",
   "name": "Atlas",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "description": "Локальная панель задач, статусов и документов.",
   "execution": "trusted-worker",
   "engines": {
@@ -29,7 +29,10 @@
       {
         "id": "atlas-main",
         "title": "Atlas",
-        "icon": "layers",
+        "icon": {
+          "path": "M22 12A10 10 0 1 1 2 12A10 10 0 1 1 22 12Z M17.2 6.8L14 14L6.8 17.2L10 10Z",
+          "mode": "stroke"
+        },
         "entry": "panel.html"
       }
     ],
